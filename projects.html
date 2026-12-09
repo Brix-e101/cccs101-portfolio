@@ -2,147 +2,216 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects | Brian Celeste, CCCS 101 E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
-    
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
-
 
 <header class="site-header">
     <div class="logo">
         <a href="index.html">CCCS 101 Portfolio</a>
     </div>
 
-<nav class="main-nav" aria-label="Main Navigation">
-    <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
-        <li><a href="domains.html">Domains</a></li>
-        <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-</nav>
-
+    <div class="header-actions">
+        <nav class="main-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+                <li><a href="domains.html">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark Mode</button>
+    </div>
 </header>
-
 
 <main id="main-content" class="container">
 
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <p class="hero-eyebrow">Curated Artifact Gallery</p>
+        <h1>Projects</h1>
+        <p class="subtitle">Selected CCCS 101 laboratory work demonstrating computational thinking, systems and CLI skills, and networking and security fundamentals.</p>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
+    <section class="project-group" id="computational-thinking">
+        <h2>Computational Thinking</h2>
         <div class="cards-grid">
 
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
+            <article class="card">
+                <h3>Bicol River Telemetered Flood Alert System</h3>
+                <p class="artifact-meta">Learning Task 2 (Problem Set 3) | Flowchart | Skills: Loop Control, Decision Thresholds, Trace Testing</p>
+                <figure>
+                    <img src="assets/images/flood-alert-flowchart.jpg" alt="Flowchart for the Bicol River Telemetered Flood Alert System iterating through 12 hourly water levels and classifying Normal, Alert, Pre-Evacuation, or Critical Evacuation status" width="850" height="1410">
+                    <figcaption>Flowchart from Learning Task 2 illustrating a 12-hour monitoring loop and flood warning escalation logic.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I designed an Input-Process-Output model and flowchart that reads 12 hourly river gauge measurements, classifies each hour against meter thresholds, updates running totals and peak levels, and outputs the 12-hour average alongside critical evacuation hours.</p>
+                <p><strong>What I learned:</strong> Breaking a disaster-monitoring rule into an explicit loop condition, mutually exclusive <code>IF / ELSE IF</code> branches, and running-sum variables makes edge cases such as exact threshold boundaries easy to trace before writing code.</p>
+            </article>
 
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
+            <article class="card">
+                <h3>CSPC Academic Standing &amp; Latin Honors Checker</h3>
+                <p class="artifact-meta">Learning Task 2 (Problem Set 2) | Pseudocode | Skills: Compound Conditions, Precedence</p>
+<pre><code>ALGORITHM AcademicStandingChecker
+BEGIN
+  PROMPT "Enter GWA: "
+  INPUT gwa
+  PROMPT "Enter number of failing grades: "
+  INPUT failing_count
+  PROMPT "Has disciplinary violation (TRUE/FALSE): "
+  INPUT has_violation
+
+  IF gwa &gt; 3.00 OR failing_count &gt; 0 THEN
+    SET standing &lt;- "DISQUALIFIED / NON-GRADUATING"
+  ELSE IF has_violation == TRUE THEN
+    SET standing &lt;- "REGULAR GRADUATE (Latin Honors forfeited)"
+  ELSE IF gwa &lt;= 1.20 THEN
+    SET standing &lt;- "SUMMA CUM LAUDE"
+  ELSE IF gwa &lt;= 1.45 THEN
+    SET standing &lt;- "MAGNA CUM LAUDE"
+  ELSE IF gwa &lt;= 1.75 THEN
+    SET standing &lt;- "CUM LAUDE"
+  ELSE IF gwa &lt;= 2.00 THEN
+    SET standing &lt;- "ACADEMIC DISTINCTION"
+  ELSE
+    SET standing &lt;- "REGULAR GRADUATE"
+  ENDIF
+
+  DISPLAY "Academic Standing: ", standing
 END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
+                <p><strong>What I did:</strong> I wrote and verified structured pseudocode with a multi-student trace table to ensure disqualification and disciplinary rules execute before Latin Honors GWA cutoffs.</p>
+                <p><strong>What I learned:</strong> Condition ordering matters: checking failing grades and conduct violations first prevents an invalid high-honor classification even when a student's numeric GWA is <code>1.15</code>.</p>
+            </article>
 
         </div>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
-
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-
-    </section>
-
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
+    <section class="project-group" id="systems-cli">
+        <h2>Systems and Command Line</h2>
         <div class="cards-grid">
 
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
+            <article class="card">
+                <h3>Brix's Pili Pasalubong Order Tracker &mdash; Program Flow</h3>
+                <p class="artifact-meta">Python CLI Project | Systems &amp; Persistence | Skills: CSV Storage, Menu Loop, Exception Handling</p>
+                <figure>
+                    <img src="assets/images/pili-tracker-flowchart.jpg" alt="Program flowchart for Brix's Pili Pasalubong Order Tracker showing load_orders, menu options 1 through 6, input validation loop, and save_orders before exit" width="900" height="1607">
+                    <figcaption>System flowchart showing startup CSV loading, menu routing (options 1&ndash;6), and clean file saving on exit.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I built a persistent Python 3.12+ console order tracker for a local Nabua pasalubong business that loads records from <code>data/records.csv</code>, validates IDs, mobile numbers, dates, and quantities, and saves changes cleanly even on interrupt.</p>
+                <p><strong>What I learned:</strong> Designing around file-system paths, UTF-8 CSV headers, and keyboard interrupts taught me how operating systems manage standard input/output streams and durable local storage.</p>
+            </article>
+
+            <article class="card">
+                <h3>Terminal Execution &amp; Activity Log Verification</h3>
+                <p class="artifact-meta">Python CLI Project | Command Line | Skills: Directory Navigation, Script Execution, Audit Logging</p>
+<pre><code>PS C:\Projects\pili-tracker&gt; python main.py
+==================================================
+          BRIX'S PILI PASALUBONG ORDER
+==================================================
+1. Add New Order      4. Update Order
+2. View All Orders    5. Delete Order
+3. Search Orders      6. Summary Report
+0. Exit
+
+Choose a number: 0
+Saved. Goodbye.
+
+PS C:\Projects\pili-tracker&gt; Get-Content data\activity_log.txt -Tail 4
+[2026-04-14 09:15:02] START   loaded=25
+[2026-04-14 09:16:18] ADD     id=PL-026 status=pending
+[2026-04-14 09:17:05] UPDATE  id=PL-012 status=ready
+[2026-04-14 09:18:10] EXIT    saved=26</code></pre>
+                <p><strong>What I did:</strong> I launched and tested my Python tracker from Windows PowerShell and inspected the append-only <code>activity_log.txt</code> file using terminal commands to confirm each CRUD action recorded an accurate timestamp.</p>
+                <p><strong>What I learned:</strong> Using the command line makes verifying program behavior fast and repeatable&mdash;you can run scripts, check exit messages, and inspect text logs directly without opening heavy GUIs.</p>
+            </article>
 
         </div>
-
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-
     </section>
 
+    <section class="project-group" id="networking-security">
+        <h2>Networking and Security</h2>
+        <div class="cards-grid">
 
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
+            <article class="card">
+                <h3>Basic Network Connectivity &amp; Gateway Check</h3>
+                <p class="artifact-meta">Lab Mockup | Networking | Skills: IP Addressing, ICMP Ping, Host Resolution</p>
+<pre><code>PS C:\Users\Admin&gt; ipconfig
+Wireless LAN adapter Wi-Fi:
+   IPv4 Address. . . . . . . . . . . : 192.168.1.24
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.1.1
+
+PS C:\Users\Admin&gt; ping -n 2 192.168.1.1
+Reply from 192.168.1.1: bytes=32 time=4ms TTL=64
+
+PS C:\Users\Admin&gt; ping -n 2 bagong.pagasa.dost.gov.ph
+Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)</code></pre>
+                <p><strong>What I did:</strong> I ran basic Windows network diagnostic commands to check my local private IPv4 address, test connectivity to the local router gateway, and verify DNS name resolution to an external government site.</p>
+                <p><strong>What I learned:</strong> Testing the local gateway first and a domain name second isolates whether a connection problem is inside the local Wi-Fi network or out on the wider internet.</p>
+            </article>
+
+            <article class="card">
+                <h3>Student Digital Hygiene &amp; Campus Wi-Fi Checklist</h3>
+                <p class="artifact-meta">Lab Mockup | Security | Skills: Account Protection, HTTPS Verification, Phishing Defense</p>
+                <figure>
+                    <ul class="artifact-checklist">
+                        <li>Use unique passphrases (12+ characters) for school portals, GitHub, and personal email.</li>
+                        <li>Enable two-factor authentication (2FA) on email and source-code accounts.</li>
+                        <li>Check for <code>https://</code> and exact domain spelling (e.g., <code>.gov.ph</code>, <code>github.com</code>) before logging in.</li>
+                        <li>Avoid entering passwords or banking details on unencrypted public Wi-Fi hotspots.</li>
+                        <li>Keep browser, OS, and project dependencies updated against known security patches.</li>
+                    </ul>
+                    <figcaption>Practical five-point security habit checklist modeled for first-year student accounts and campus networks.</figcaption>
+                </figure>
+                <p><strong>What I did:</strong> I documented a straightforward security checklist covering the everyday risks a BSCS student encounters on shared school Wi-Fi and online student portals.</p>
+                <p><strong>What I learned:</strong> Most everyday compromises happen through reused passwords or look-alike links rather than advanced hacking, so consistent account hygiene prevents the most common threats.</p>
+            </article>
+
+        </div>
+    </section>
 
 </main>
 
 <footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
+    <p>&copy; 2026 Brian Pagdatoon Celeste | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
     <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
 </footer>
+
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        function syncButton() {
+            var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+            btn.textContent = isDark ? "Light Mode" : "Dark Mode";
+        }
+        syncButton();
+        btn.addEventListener("click", function () {
+            var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            if (next === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            syncButton();
+        });
+    })();
+</script>
 </body>
 </html>
