@@ -2,82 +2,126 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About | Brian Celeste, CCCS 101 E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
-    
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
-
 
 <header class="site-header">
     <div class="logo">
         <a href="index.html">CCCS 101 Portfolio</a>
     </div>
 
-<nav class="main-nav" aria-label="Main Navigation">
-    <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" class="active" aria-current="page">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html">Domains</a></li>
-        <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-</nav>
-
+    <div class="header-actions">
+        <nav class="main-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active" aria-current="page">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="domains.html">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark Mode</button>
+    </div>
 </header>
-
 
 <main id="main-content" class="container">
 
     <section class="hero-section">
-    <h1>About Me</h1>
-    <p class="subtitle">"An aspiring computing professional driven by creativity, journalism, and continuous learning."</p>
-</section>
+        <p class="hero-eyebrow">Profile &amp; Background</p>
+        <h1>About Me</h1>
+        <p class="subtitle">An aspiring computing professional driven by creativity, journalism, and continuous learning.</p>
+    </section>
 
-<section class="profile">
-    <img class="profile-photo" src="assets/images/profile-photo.webp.webp" alt="That's Me" width="400" height="400">
-    <div class="profile-text">
-        <h2>THE CREATIVE MIND BEHIND THE CODE — BRIX.</h2>
-        <p>I am a creative and detail-oriented individual with a background in graphic design, publication layouting, and digital media. I chose Computer Science because I want to combine my creativity with technical knowledge and explore how technology can turn ideas into meaningful solutions. As I continue learning and developing my skills, I hope to become a versatile professional who can create innovative, functional, and visually engaging digital experiences.</p>
+    <section class="profile">
+        <img class="profile-photo" src="assets/images/profile-photo.webp" alt="Illustrated graphic portrait of Brian Celeste wearing a white school uniform with red and black geometric accents" width="400" height="401">
+        <div class="profile-text">
+            <h2>The Creative Mind Behind the Code &mdash; Brix</h2>
+            <p>I am a creative and detail-oriented individual with a background in graphic design, publication layouting, and digital media. I chose Computer Science because I want to combine my creativity with technical knowledge and explore how technology can turn ideas into meaningful solutions. As I continue learning and developing my skills, I hope to become a versatile professional who can create innovative, functional, and visually engaging digital experiences.</p>
+        </div>
+    </section>
+
+    <div class="about-grid">
+        <section class="details">
+            <h2>Quick Profile</h2>
+            <dl>
+                <dt>Program</dt>
+                <dd>Bachelor of Science in Computer Science</dd>
+                <dt>Year &amp; Section</dt>
+                <dd>1st Year &mdash; BSCS 1B</dd>
+                <dt>Hometown</dt>
+                <dd>Nabua, Camarines Sur</dd>
+                <dt>Interests</dt>
+                <dd>Editing, Publication Layouting, Wayfaring</dd>
+            </dl>
+        </section>
+
+        <section class="skills">
+            <h2>Skills</h2>
+            <ul class="skill-list">
+                <li>Publication Layouting</li>
+                <li>Video Editing</li>
+                <li>Graphic Design</li>
+                <li>Digital Media Storytelling</li>
+                <li>Semantic HTML5 &amp; CSS</li>
+            </ul>
+        </section>
     </div>
-</section>
 
-<section class="details">
-    <h2>Quick Profile</h2>
-    <dl>
-        <dt>Program</dt>
-        <dd>Bachelor of Science in Computer Science</dd>
-        <dt>Year and Section</dt>
-        <dd>1B</dd>
-        <dt>Hometown</dt>
-        <dd>Nabua, Camarines Sur</dd>
-        <dt>Interests</dt>
-        <dd>• Editing • Layouting • Wayfaring •</dd>
-    </dl>
-</section>
+    <section class="project-group" id="publications">
+        <h2>Campus Journalism &amp; Publication Layouting</h2>
+        <div class="pub-grid">
 
-<section class="skills">
-    <h2>Skills</h2>
-    <ul>
-        <li>Layouting</li>
-        <li>Video Editing</li>
-        <li>Graphic Designing</li>
-        <li>Procacrastinating</li>
-    </ul>
-</section>
+            <article class="pub-card">
+                <div class="pub-header">
+                    <img class="pub-logo" src="assets/images/the-pencil.jpg" alt="The Pencil publication emblem showing crossed white pencils on a blue square background with the bilingual title The Pencil Ang Panulat" width="800" height="800">
+                    <div class="pub-heading">
+                        <h3>The Pencil</h3>
+                        <p class="pub-tagline">The Official School-Community Publications of Nabua National High School</p>
+                    </div>
+                </div>
+                <p class="pub-role">Layout Artist &amp; Senior Layout Artist (2025&ndash;2026)</p>
+                <p>Serving as a layout artist and later senior layout artist at <em>The Pencil</em> taught me how to balance typography, visual hierarchy, and tight publication deadlines. Guiding page layouts from rough drafts to print-ready spreads sharpened my attention to structure and detail&mdash;habits I now carry into designing clean interfaces and web pages.</p>
+            </article>
 
-<aside class="quick-facts">
-    <h2>My Goals</h2>
-    <ul>
-        <li>Graduate</li>
-        <li>Live</li>
-    </ul>
-</aside>
+            <article class="pub-card">
+                <div class="pub-header">
+                    <img class="pub-logo" src="assets/images/the-spark.jpg" alt="The SPARK publication emblem showing a navy shield with the letter S, a pen nib, and a paintbrush" width="800" height="800">
+                    <div class="pub-heading">
+                        <h3>The SPARK</h3>
+                        <p class="pub-tagline">The Official Student-Community Publication of Camarines Sur Polytechnic Colleges</p>
+                    </div>
+                </div>
+                <p class="pub-role">Current Layout Artist</p>
+                <p>As a current layout artist for <em>The SPARK</em>, I collaborate with student writers and editors to organize stories into readable, engaging visual spreads for the CSPC community. Working in college publication layout reinforces user-centered thinking: making information clear, accessible, and well-structured for every reader.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <aside class="quick-facts">
+        <h2>My Goals</h2>
+        <ul>
+            <li>Build a strong foundation in programming, web standards, and accessible design throughout BSCS.</li>
+            <li>Combine visual communication with software engineering to create community-centered digital tools.</li>
+            <li>Graduate with practical project experience ready for internships and real-world collaboration.</li>
+        </ul>
+    </aside>
 
 </main>
 
@@ -85,5 +129,28 @@
     <p>&copy; 2026 Brian Pagdatoon Celeste | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
     <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
 </footer>
+
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        function syncButton() {
+            var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+            btn.textContent = isDark ? "Light Mode" : "Dark Mode";
+        }
+        syncButton();
+        btn.addEventListener("click", function () {
+            var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            if (next === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            syncButton();
+        });
+    })();
+</script>
 </body>
 </html>
