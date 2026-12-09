@@ -2,147 +2,158 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Domains | Brian Celeste, CCCS 101 E-Portfolio</title>
     <link rel="stylesheet" href="css/style.css">
-    
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem("theme");
+                if (saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
-
 
 <header class="site-header">
     <div class="logo">
         <a href="index.html">CCCS 101 Portfolio</a>
     </div>
 
-<nav class="main-nav" aria-label="Main Navigation">
-    <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
-        <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html">Contact</a></li>
-    </ul>
-</nav>
-
+    <div class="header-actions">
+        <nav class="main-nav" aria-label="Main Navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
+                <li><a href="reflections.html">Reflections</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark Mode</button>
+    </div>
 </header>
-
 
 <main id="main-content" class="container">
 
     <section class="hero-section">
-        <h1>E-Portfolio Components</h1>
-        <p class="subtitle">Every HTML and CSS example from the e-portfolio lesson on one page</p>
+        <p class="hero-eyebrow">Computing in Context</p>
+        <h1>Applied Domains &amp; Emerging Tech</h1>
+        <p class="subtitle">Exploring how computing serves fields outside IT, weighing benefits and risks of emerging technology, and documenting a local technology need.</p>
     </section>
 
-    <section class="project-group">
-        <h2>Artifact Cards</h2>
+    <section class="project-group" id="applied-fields">
+        <h2>Applied Fields Outside Computing</h2>
         <div class="cards-grid">
 
-<article class="card">
-    <h3>Payroll Computation Flowchart</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Flowchart | Skills: sequence, input and output</p>
-    <figure>
-        <img src="assets/images/payroll-flowchart.webp" alt="Flowchart that starts, inputs hours and rate, computes gross pay as hours times rate, subtracts deductions to get net pay, displays net pay, and ends" width="800" height="450">
-        <figcaption>Payroll flowchart drawn with ISO symbols.</figcaption>
-    </figure>
-    <p><strong>What I did:</strong> I turned a part-time worker's payslip into a flowchart, using parallelograms for input and output and rectangles for the gross and net pay computations.</p>
-    <p><strong>What I learned:</strong> Computing net pay before gross pay gives a wrong answer, so the order of steps is part of the logic.</p>
-</article>
+            <article class="card">
+                <h3>Disaster Response and Early Warning Systems in the Bicol Region</h3>
+                <p class="artifact-meta">Field 1 | Public Safety &amp; DRRM</p>
+                <p><strong>What computing does:</strong> Computing helps disaster response in the Bicol Region by collecting weather data, monitoring typhoons and volcanic activity, and sending early warnings through websites, mobile applications, and text messages. These technologies help authorities monitor possible hazards and share important information with affected communities.</p>
+                <p><strong>Why it matters here:</strong> The Bicol Region is exposed to typhoons, flooding, and volcanic hazards, particularly around Mayon Volcano. Reliable weather updates and early warning systems from agencies like PAGASA and PHIVOLCS help residents prepare for emergencies, follow safety instructions, and protect their communities.</p>
+            </article>
 
-<article class="card">
-    <h3>Morning Commute Algorithm</h3>
-    <p class="artifact-meta">Laboratory Exercise 1 | Pseudocode | Skills: selection, decomposition</p>
-    <pre><code>START
-INPUT minutesLeft, cash
-IF minutesLeft &lt; 15 AND cash &gt;= 40 THEN
-    DISPLAY "Ride a tricycle"
-ELSE IF cash &gt;= 15 THEN
-    DISPLAY "Ride a jeepney"
-ELSE
-    DISPLAY "Walk and leave earlier tomorrow"
-END IF
-END</code></pre>
-    <p><strong>What I did:</strong> I wrote pseudocode that chooses how I get to campus, based on the minutes left before class and the cash in my wallet.</p>
-    <p><strong>What I learned:</strong> The order of the conditions matters. If the jeepney check came first, the tricycle branch would never run.</p>
-</article>
+            <article class="card">
+                <h3>Education and Digital Learning in the Bicol Region</h3>
+                <p class="artifact-meta">Field 2 | Education</p>
+                <p><strong>What computing does:</strong> Computing supports education in the Bicol Region through online learning platforms, digital classrooms, educational applications, and electronic learning materials. It allows students and teachers from different provinces to access lessons, communicate, submit schoolwork, and share educational resources.</p>
+                <p><strong>Why it matters here:</strong> Students across Bicol, including those in remote and rural communities, can benefit from digital learning opportunities. Technology can help make educational resources more accessible, especially when classes are suspended due to typhoons or other disruptions. However, reliable internet access and available devices remain important challenges.</p>
+            </article>
 
         </div>
     </section>
 
-    <section class="project-group">
-        <h2>Reflection Block</h2>
+    <section class="project-group" id="emerging-tech">
+        <h2>Emerging Technology: Large Language Models (LLMs)</h2>
+        <p class="section-intro">Large Language Models, commonly known as LLMs, are a type of artificial intelligence designed to understand and generate human-like text. They are trained using large amounts of information, allowing them to answer questions, explain concepts, summarize content, and assist with different tasks. AI chatbots are one example of how people interact with this technology. Although LLMs can make learning and everyday tasks easier, their answers are not always accurate, so users should still verify important information.</p>
 
-<article class="reflection">
-    <h3>The Farm Drone Case Study</h3>
-    <p class="artifact-meta">Laboratory Exercise 5 | Ethics case study</p>
-    <p><strong>What happened:</strong> My group analyzed a company whose crop-monitoring drones also filmed backyards and trained face recognition without consent. I mapped the stakeholders and matched each problem to the ACM Code of Ethics.</p>
-    <p><strong>So what:</strong> I first thought the drones were fine because they saved farmers money. The case showed me that a useful system can still cause harm when the people it records are never asked.</p>
-    <p><strong>Now what:</strong> Before I build any app that collects data, I will write down what data it needs, and leave out the rest.</p>
-</article>
-
-    </section>
-
-    <section class="project-group">
-        <h2>Domain Card and Accessible Table</h2>
-        <div class="cards-grid">
-
-<article class="card">
-    <h3>Disaster Risk Reduction: Flood Warnings</h3>
-    <p class="artifact-meta">Field 2 | Environmental computing</p>
-    <p><strong>What computing does:</strong> River level sensors and rain gauges send readings to a server, which compares them with alert thresholds and sends SMS warnings.</p>
-    <p><strong>Why it matters here:</strong> Towns in the Bicol River basin get earlier warnings, so families in low-lying areas can evacuate before the water rises.</p>
-</article>
-
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="emerging-tech-caption">
+            <table>
+                <caption id="emerging-tech-caption">Benefits and risks of Large Language Models</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Aspect</th>
+                        <th scope="col">Explanation</th>
+                        <th scope="col">Responsible Use</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Benefit: Learning Assistance</th>
+                        <td>AI chatbots can explain difficult lessons, provide examples, and help organize ideas. I find them useful when studying unfamiliar topics or working on school activities.</td>
+                        <td>Use AI as a learning assistant, not a replacement for personal understanding.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Risk: Incorrect Information</th>
+                        <td>AI chatbots can sometimes provide inaccurate answers that sound convincing. Relying on them without checking can lead to mistakes in assignments and research.</td>
+                        <td>Verify important information using reliable sources, books, and official websites.</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-
-<div class="table-wrap" tabindex="0" role="region" aria-labelledby="llm-table-caption">
-<table>
-    <caption id="llm-table-caption">One benefit and one risk of Large Language Models</caption>
-    <thead>
-        <tr>
-            <th scope="col">Aspect</th>
-            <th scope="col">Example</th>
-            <th scope="col">What a responsible user does</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Benefit</th>
-            <td>Explains a hard idea, such as Flexbox axes, in simpler words and with new examples until it makes sense.</td>
-            <td>Uses it as a tutor, then writes the code alone.</td>
-        </tr>
-        <tr>
-            <th scope="row">Risk</th>
-            <td>Hallucination: it can invent facts, sources, or code functions that do not exist.</td>
-            <td>Checks every claim against a trusted source before using it.</td>
-        </tr>
-    </tbody>
-</table>
-</div>
-
     </section>
 
+    <section class="project-group" id="local-needs">
+        <h2>Local Technology Need: A Centralized School Announcement System</h2>
+        <article class="local-need-card">
+            <h3>The Need</h3>
+            <p>School announcements are sometimes shared through different platforms, making it difficult for students to keep track of important updates. A centralized digital announcement system could make information easier to access and organize.</p>
 
-<aside class="quick-facts">
-    <h2>Sources</h2>
-    <ul class="source-list">
-        <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA: weather and flood information</a></li>
-        <li><a href="https://doh.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Health</a></li>
-        <li><a href="https://privacy.gov.ph/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a></li>
-        <li><cite>Applied Computing Domains, Emerging Technologies, and Professional Ethics</cite>, CCCS 101 lesson</li>
-    </ul>
-</aside>
+            <h3>Who Is Affected</h3>
+            <p>Students, teachers, and parents are affected by delayed or missed announcements. They need reliable information about class schedules, school activities, deadlines, and class suspensions.</p>
+
+            <h3>A Computing Solution</h3>
+            <p>A web-based school announcement platform could serve as a central place for posting important updates. It could include categorized announcements, notification features, and an archive where users can review previous posts.</p>
+
+            <h3>A Risk to Manage</h3>
+            <p>Incorrect or outdated announcements could confuse students and parents. To prevent this, only authorized school personnel should be allowed to publish official announcements, and personal information should be protected.</p>
+        </article>
+    </section>
+
+    <aside class="quick-facts">
+        <h2>Sources</h2>
+        <ul class="source-list">
+            <li><a href="https://bagong.pagasa.dost.gov.ph/learning-tools" target="_blank" rel="noopener noreferrer">PAGASA &ndash; Philippine Atmospheric, Geophysical and Astronomical Services Administration: Learning Tools, FAQs, and Trivias</a> &mdash; for disaster response, tropical cyclone warnings, and weather information.</li>
+            <li><a href="https://learning.deped.gov.ph/" target="_blank" rel="noopener noreferrer">Department of Education &ndash; DepEd Learning Management System (LMS)</a> &mdash; for digital learning platforms, educational resources, and technology in education.</li>
+            <li><a href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener noreferrer">UNESCO &ndash; Guidance for Generative AI in Education and Research</a> &mdash; for understanding AI chatbots, their educational benefits, and potential risks.</li>
+            <li><a href="https://privacy.gov.ph/implementing-rules-and-regulations-ra-10173/" target="_blank" rel="noopener noreferrer">National Privacy Commission &ndash; Implementing Rules and Regulations of the Data Privacy Act of 2012 (RA 10173)</a> &mdash; for data protection, privacy principles, and responsible handling of personal information.</li>
+        </ul>
+    </aside>
 
 </main>
 
 <footer class="site-footer">
-    <p>&copy; 2026 Student Name | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
+    <p>&copy; 2026 Brian Pagdatoon Celeste | Camarines Sur Polytechnic Colleges, Nabua, Camarines Sur.</p>
     <p>Built with Semantic HTML5 and Vanilla CSS. Validated via W3C Standards.</p>
 </footer>
+
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        function syncButton() {
+            var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+            btn.textContent = isDark ? "Light Mode" : "Dark Mode";
+        }
+        syncButton();
+        btn.addEventListener("click", function () {
+            var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            if (next === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            syncButton();
+        });
+    })();
+</script>
 </body>
 </html>
