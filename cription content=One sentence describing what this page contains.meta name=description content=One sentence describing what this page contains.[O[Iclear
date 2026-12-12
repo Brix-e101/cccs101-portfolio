@@ -1,0 +1,30 @@
+[33m8c2f122[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m feat: fixed the style.css
+[33m12c542e[m fix: redact names, use real terminal output, and rewrite reflections
+[33m83d4e40[m feat: draft reflections and commitments in ASD-STE100
+[33m8d86283[m feat: add midterm portfolio card with thumbnail to projects page
+[33m67995a6[m feat: add compiled midterm portfolio PDF and cover thumbnail
+[33m1db8aa6[m feat: update home page dark mode toggle
+[33mef5fabb[m fix: update contact email, form layout, and dark mode toggle
+[33m68a98b0[m refactor: add dark mode toggle to reflections page scaffolding
+[33ma7f9196[m feat: add Bicol computing domains, LLM analysis, and verified sources
+[33m19e57ea[m feat: populate projects page with course artifacts and lab mockups
+[33m838d3ab[m feat: add The Pencil and The SPARK layout roles to about page
+[33maa0d4a8[m feat: update home page layout and dark mode toggle
+[33m4c1aae8[m feat: add Computational Thinking and Systems CLI flowchart images
+[33mace3de3[m feat: add publication emblems for The Pencil and The SPARK
+[33m42ad491[m chore: remove unused starter payroll flowchart image
+[33m01b0f22[m fix: remove duplicate extension on profile-photo image
+[33me745140[m feat: build contact page with accessible form
+[33ma7f808a[m feat: build about page with profile, details, and skills
+[33m69a7769[m Update reflections.html
+[33mfb46f72[m Update projects.html
+[33me9a1b60[m Update index.html
+[33m48c0a7f[m Update contact.html
+[33mb459c98[m Update about.html
+[33m37a0b25[m Update reflections.html
+[33m94318d9[m Update projects.html
+[33m2c6478e[m Update index.html
+[33m616c6aa[m Update domains.html
+[33mf360b96[m Update contact.html
+[33me7cde27[m Update about.html
+[33m91d1821[m feat: start e-portfolio from the lesson code
