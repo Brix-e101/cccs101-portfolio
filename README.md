@@ -4,6 +4,7 @@
 **Section:** BSCS 1B
 **GitHub repository:** https://github.com/Brix-e101/cccs101-portfolio
 **Live site:** https://brix-e101.github.io/cccs101-portfolio/
+**Video demonstration (YouTube, Unlisted):** https://youtu.be/umGQ6z0Y_ro?si=7ovEuDzT9YP3_Qdu
 
 ## Pages
 - index.html: Home page with featured learning areas
